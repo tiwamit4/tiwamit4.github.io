@@ -56,3 +56,38 @@
 @media(max-width:780px){.experience-layout{grid-template-columns:1fr;gap:26px}.role-summary{position:static;max-width:none}.employer-heading{margin-bottom:18px}.role-summary .role-description{max-width:570px}.role-focus{margin-bottom:20px}.pipeline li{flex-basis:70px}}
 @media(max-width:540px){.role-summary{padding:23px}.experience-item{padding:23px 20px}.experience-item h3{font-size:26px}.experience-item-top .role-date{font-size:8px}.experience-item .experience-index{font-size:8px}.contribution-block li{font-size:12px}.experience-workflow{padding:14px}.pipeline{flex-direction:column;align-items:stretch;gap:18px}.pipeline li{flex:auto;font-size:10px;padding:9px 12px}.pipeline li>span{right:50%;top:auto;bottom:-19px;transform:translateX(50%) rotate(90deg);line-height:18px}.experience-highlight strong small{display:inline-block}.experience-item .experience-highlight>span{font-size:10px;line-height:1.8}}
 @media print{.role-summary{position:static;margin-bottom:20px;background:#fff}.experience-item{break-inside:avoid;background:#fff}.experience-projects{display:block}.experience-item+.experience-item{margin-top:20px}}
+
+/* Highlight current employment, project ownership, and measurable outcomes. */
+.section-number,.section-side-note{color:#526841}
+.project-meta,.project-meta>span:last-child,.art-label{color:#586c48}
+.card-actions>a{color:#526841}
+.role-summary{background:#193d2b;border-color:#193d2b;color:#f1f6e9;box-shadow:0 12px 30px #193d2b0d}
+.employer-mark{background:#d7e6b9;color:#193d2b}
+.employer-mark>span{color:#3e6434}
+.employment-label{font-size:9px;color:#d7e6b9}
+.employment-label .status-dot{background:#d7e6b9}
+.role-summary>.role-date{color:#c6d6b9;font-size:10px}
+.role-summary .company{font-size:23px}
+.role-summary .company>a,.role-summary .company>a:hover{color:#e2efc6}
+.role-summary .company>a>span{color:#d7e6b9}
+.role-summary .employer-legal,.role-summary .role-location{color:#c6d6b9;font-size:11px}
+.role-summary .role-description{color:#d5e0ca}
+.role-summary .role-focus>span{background:#284c35;border-color:#56734a;color:#e0edce;font-size:9px}
+.role-summary .text-link{color:#edf4e3;border-color:#91ad79}
+.role-summary .text-link:hover{color:#d7e6b9;border-color:#d7e6b9}
+.experience-item{border-top:3px solid #66894e}
+.experience-item h3{color:#24553d}
+.experience-item .experience-index{display:inline-block;background:#e5edda;border:1px solid #d1dfbf;border-radius:4px;padding:4px 8px;font-size:10px;color:#39532e}
+.contribution-block>h4{display:flex;align-items:center;gap:9px;font-size:12px;color:#24553d}
+.contribution-block>h4::before{content:'';width:5px;height:14px;background:#66894e;border-radius:2px;flex-shrink:0}
+.experience-workflow figcaption{font-size:10px;color:#465d36}
+.workflow-caption{color:#526841;font-size:11px}
+.engineering-focus{background:#f0f4e8;border:1px solid #dde6d1;border-radius:6px;padding:14px 16px}
+.engineering-focus h4{font-size:12px}
+.engineering-focus p{color:#58684e}
+.experience-item .experience-highlight{background:#e5efd5;border:1px solid #cfdeba;border-left:4px solid #527a3a;border-radius:6px;padding:16px 18px}
+.experience-highlight strong{font-size:32px;color:#24553d}
+.experience-highlight strong small{font-size:11px;color:#39532e}
+.experience-item .experience-highlight>span{font-size:11px;color:#465d36}
+@media(max-width:540px){.experience-item .experience-index{font-size:9px}.role-summary .company{font-size:22px}.experience-item .experience-highlight{padding:14px}.experience-highlight strong{font-size:29px}.experience-highlight strong small{font-size:10px}.experience-item .experience-highlight>span{font-size:10px}}
+@media print{.role-summary{background:#fff;color:var(--ink);box-shadow:none}.role-summary>.role-date,.role-summary .company>a,.role-summary .company>a>span,.role-summary .employer-legal,.role-summary .role-location,.role-summary .role-description,.role-summary .text-link,.role-summary .employment-label{color:#24553d}.role-summary .role-focus>span{background:#edf2e4;color:#39532e}}
