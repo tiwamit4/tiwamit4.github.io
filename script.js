@@ -1,0 +1,129 @@
+'use strict';
+
+document.documentElement.classList.add('js');
+
+const projectDetails = {
+  llama: {
+    title: 'Medical LLM Fine-Tuning', category: 'LLM engineering / domain adaptation',
+    description: 'A Llama 3.1 8B instruction fine-tuning pipeline for medical question-answering, using parameter-efficient LoRA adapters.',
+    features: ['Loads instruction-format datasets and a local base model with Hugging Face Transformers.', 'Uses PyTorch and PEFT/LoRA with configurable training, gradient accumulation, and checkpoint saving.', 'Saves both the latest adapter and the best adapter selected by epoch average training loss.', 'The repository reports an average BERTScore F1 of 0.809 on 7,321 iCliniq evaluation examples.'],
+    note: 'BERTScore measures semantic similarity. This project result is not a measurement of clinical accuracy.',
+    repo: 'Llama_fine_tuning'
+  },
+  blog: {
+    title: 'Multi-Agent Blog Writer', category: 'Agentic AI / orchestration',
+    description: 'A LangGraph and Streamlit application that coordinates research, planning, writing, and optional image generation for technical blog posts.',
+    features: ['Routes a topic through closed-book, hybrid, or open-book research workflows.', 'Uses Tavily research and structured evidence to ground article generation.', 'Includes human review checkpoints for evidence, outlines, and written sections.', 'Combines worker output into a final Markdown article and can generate and place images.'],
+    note: 'The repository contains the application and setup instructions. Groq, Tavily, and Google credentials are required for the corresponding services.',
+    repo: 'multi-agent-blog-writing'
+  },
+  streammind: {
+    title: 'StreamMind', category: 'Generative AI / full-stack application',
+    description: 'A Groq-powered conversational application with a FastAPI backend, React/Vite and Streamlit interfaces, and persistent SQLite storage.',
+    features: ['Streams assistant responses and supports runtime model selection and configurable generation settings.', 'Stores sessions, pinned chats, personas, searchable history, and persistent documents.', 'Supports message regeneration, editable questions, document Q&A, and exports.', 'Adds Whisper voice transcription, web search with citations, and a Streamlit admin dashboard.'],
+    note: 'Explore the repository to run the application locally. The portfolio links to source code rather than a hosted chat demo.',
+    repo: 'StreamMind'
+  },
+  interview: {
+    title: 'Interview Coach', category: 'Applied AI / interview preparation',
+    description: 'A FastAPI and Streamlit application that turns a résumé and job description into personalized interview preparation.',
+    features: ['Extracts résumé PDF text and scrapes job descriptions from URLs.', 'Generates tailored questions, fit analysis, skill-gap feedback, and interview preparation.', 'Transcribes spoken answers with Groq Whisper and evaluates responses with feedback.', 'Persists practice sessions, progress, and generated output history in SQLite; supports downloadable outputs.'],
+    note: 'The project includes Docker setup and API documentation. AI-generated feedback requires a configured Groq API key.',
+    repo: 'interview-coach'
+  },
+  rag: {
+    title: 'LangGraph RAG Chatbot', category: 'Agentic AI / retrieval-augmented generation',
+    description: 'A progression of LangGraph chatbot implementations, from basic conversation to tools, persistent memory, and document-grounded retrieval.',
+    features: ['Builds conversations with StateGraph, streaming responses, and unique chat thread IDs.', 'Uses SQLite checkpoints to save and resume conversations.', 'Demonstrates web search, calculator and stock tools, plus MCP tool integration.', 'Indexes uploaded PDFs using Hugging Face embeddings and FAISS, with separate retrieval context for each chat thread.'],
+    note: 'The repository contains multiple backend/frontend examples. Select a matching pair and configure the services you use.',
+    repo: 'chatbot-in-langgraph'
+  },
+  tokenizers: {
+    title: 'Tokenizer Implementations', category: 'NLP / learning from first principles',
+    description: 'A collection of study implementations and notebooks explaining how subword tokenizers are trained, encoded, decoded, and saved.',
+    features: ['Implements BPE, WordPiece, Unigram, and Byte-Level BPE in Python.', 'Demonstrates both Unigram and BPE model types with the official SentencePiece package.', 'Includes step-by-step notebooks, examples, configuration, and model persistence.', 'Tests training behavior, encoding/decoding, deterministic outputs, invalid settings, and dataset streaming.'],
+    note: 'The token illustration on this portfolio is conceptual; segmentation depends on the tokenizer and its trained vocabulary.',
+    repo: 'tokenizer_implementations'
+  },
+  churn: {
+    title: 'ANN Customer Churn Prediction', category: 'Machine learning / classification',
+    description: 'An artificial neural network project exploring customer churn prediction with the Churn_Modelling dataset.',
+    features: ['Contains experimentation, hyperparameter-tuning, and prediction notebooks.', 'Stores a trained model alongside a scaler and categorical encoder artifacts.', 'Includes an app.py entry point for the prediction application.', 'The same repository also includes a salary regression experiment.'],
+    note: 'No accuracy figure is stated here because the repository README does not document a verified evaluation result.',
+    repo: 'ANN-Classification-Churn'
+  }
+};
+
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#main-nav');
+function closeMenu() {
+  navigation.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Open navigation');
+}
+menuButton.addEventListener('click', () => {
+  const open = navigation.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+});
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+window.addEventListener('resize', () => { if (window.innerWidth > 540) closeMenu(); });
+
+const cards = [...document.querySelectorAll('.project-card')];
+document.querySelectorAll('.filter').forEach(button => {
+  button.addEventListener('click', () => {
+    const selected = button.dataset.filter;
+    document.querySelectorAll('.filter').forEach(filter => {
+      const active = filter === button;
+      filter.classList.toggle('active', active);
+      filter.setAttribute('aria-pressed', String(active));
+    });
+    let visible = 0;
+    cards.forEach(card => {
+      const show = selected === 'all' || card.dataset.category.split(' ').includes(selected);
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    document.querySelector('.project-count').textContent = `${visible} project${visible === 1 ? '' : 's'}`;
+  });
+});
+
+const dialog = document.querySelector('#project-dialog');
+document.querySelectorAll('[data-detail]').forEach(button => {
+  button.addEventListener('click', () => {
+    const project = projectDetails[button.dataset.detail];
+    document.querySelector('#dialog-title').textContent = project.title;
+    document.querySelector('#dialog-category').textContent = project.category;
+    document.querySelector('#dialog-description').textContent = project.description;
+    document.querySelector('#dialog-features').replaceChildren(...project.features.map(feature => {
+      const item = document.createElement('li');
+      item.textContent = feature;
+      return item;
+    }));
+    document.querySelector('#dialog-note').textContent = project.note;
+    document.querySelector('#dialog-link').href = `https://github.com/tiwamit4/${project.repo}`;
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+  });
+});
+document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  const bounds = dialog.getBoundingClientRect();
+  if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
+});
+dialog.addEventListener('close', () => { document.body.style.overflow = ''; });
+
+let copyTimeout;
+document.querySelector('.copy-email').addEventListener('click', async () => {
+  const status = document.querySelector('#copy-status');
+  clearTimeout(copyTimeout);
+  try {
+    await navigator.clipboard.writeText('tiwamit4@gmail.com');
+    status.textContent = 'Email copied!';
+  } catch {
+    status.textContent = 'Email: tiwamit4@gmail.com';
+  }
+  copyTimeout = setTimeout(() => { status.textContent = ''; }, 4000);
+});
+document.querySelector('#year').textContent = new Date().getFullYear();
