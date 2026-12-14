@@ -7,7 +7,7 @@ A responsive portfolio prepared for **https://tiwamit4.github.io**. Built with p
 Open `index.html` directly in your browser, or serve this folder:
 
 ```powershell
-cd D:\project\tiwamit4
+cd D:\code\tiwamit4
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
@@ -34,7 +34,7 @@ If the repository uses another default branch name, select that branch instead o
 - `assets/Amit-Ranjan-Resume.pdf`: downloadable résumé. Replace this file to update it.
 - `assets/favicon.svg`: browser tab icon.
 
-Project descriptions are based on public repository READMEs/file lists reviewed on **6 October 2026**. Professional experience, skills, education, and employment benchmark figures come from the provided résumé. The Llama BERTScore figure is also documented in its repository. Employment dates and benchmark results should be updated when the résumé changes.
+The blog-generation project was refreshed on **14 December 2026** using the latest `multi-agent-blog-writing` repository README, frontend/backend documentation, and the supplied `Amit_Ranjan_2yrs.pdf`. Its card and detail view reflect React/TypeScript, FastAPI, topic discovery, citation checks, human approval, autosaved edits, section regeneration, provider fallback, and article exports. Other project descriptions retain their earlier repository review. Professional experience, skills, education, and employment benchmark figures are based on the current supplied résumé. The Llama BERTScore figure is also documented in its repository. Update employment dates and benchmark results when the résumé changes.
 
 Project links open the source repositories. The project illustrations are conceptual diagrams, not application screenshots. The portfolio itself does not run the linked AI applications.
 

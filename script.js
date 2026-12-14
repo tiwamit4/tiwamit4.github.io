@@ -11,10 +11,17 @@ const projectDetails = {
     repo: 'Llama_fine_tuning'
   },
   blog: {
-    title: 'Multi-Agent Blog Writer', category: 'Agentic AI / orchestration',
-    description: 'A LangGraph and Streamlit application that coordinates research, planning, writing, and optional image generation for technical blog posts.',
-    features: ['Routes a topic through closed-book, hybrid, or open-book research workflows.', 'Uses Tavily research and structured evidence to ground article generation.', 'Includes human review checkpoints for evidence, outlines, and written sections.', 'Combines worker output into a final Markdown article and can generate and place images.'],
-    note: 'The repository contains the application and setup instructions. Groq, Tavily, and Google credentials are required for the corresponding services.',
+    title: 'Multi-Agent Blog Writer', category: 'Agentic AI / human-in-the-loop writing',
+    description: 'A React/TypeScript and FastAPI writing studio powered by LangGraph. Discover sourced topics, review evidence and outlines, and refine individual sections before finalizing an article.',
+    features: [
+      'Discovers and ranks article ideas with Tavily research using freshness, supporting evidence, and coverage gaps; sends selected topics directly to the writing workspace.',
+      'Requires human review of sources, outlines, and written sections, with server-side approval checks before the workflow advances.',
+      'Checks citations in human-edited Markdown and blocks finalization when a citation-required section lacks an approved source link.',
+      'Regenerates individual sections while preserving edits elsewhere, and autosaves source, outline, and section edits in the browser across refreshes.',
+      'Falls back from Groq to Gemini for transient provider failures and invalid structured responses, with per-step logs for model calls, searches, and retries.',
+      'Persists run history in SQLite, renders completed articles with optional generated images, and exports Markdown and images together as a ZIP.'
+    ],
+    note: 'Built with React/TypeScript, FastAPI, and LangGraph. The repository includes local setup and Docker Compose instructions for running the frontend and backend together.',
     repo: 'multi-agent-blog-writing'
   },
   streammind: {
