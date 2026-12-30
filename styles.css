@@ -131,3 +131,11 @@
 @media(max-width:780px){.hero h1{font-size:52px;max-width:620px}}
 @media(max-width:540px){.hero h1{font-size:36px;letter-spacing:-1.2px;line-height:1.18}}
 @media print{.hero h1{font-size:34px}}
+
+/* Research attribution stays separate from the author's evaluation result. */
+.project-card .research-reference,dialog .research-reference{font-size:11px;line-height:1.85;color:#58684e;margin-top:15px;min-height:0;padding:12px 14px;background:#f0f4e8;border:1px solid #dce5d0;border-radius:5px}
+.research-reference strong{font-weight:600;color:#39532e}
+.research-reference a{color:#24553d;text-decoration:underline;text-underline-offset:3px}
+.research-reference span{display:block;margin-top:5px}
+.research-reference[hidden]{display:none}
+dialog .research-reference{margin-bottom:20px}

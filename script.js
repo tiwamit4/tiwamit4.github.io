@@ -6,8 +6,9 @@ const projectDetails = {
   llama: {
     title: 'Medical LLM Fine-Tuning', category: 'LLM engineering / domain adaptation',
     description: 'A Llama 3.1 8B instruction fine-tuning pipeline for medical question-answering, using parameter-efficient LoRA adapters.',
-    features: ['Loads instruction-format datasets and a local base model with Hugging Face Transformers.', 'Uses PyTorch and PEFT/LoRA with configurable training, gradient accumulation, and checkpoint saving.', 'Saves both the latest adapter and the best adapter selected by epoch average training loss.', 'The repository reports an average BERTScore F1 of 0.809 on 7,321 iCliniq evaluation examples.'],
+    features: ['Loads instruction-format datasets and a local base model with Hugging Face Transformers.', 'Uses PyTorch and PEFT/LoRA with configurable training, gradient accumulation, and checkpoint saving.', 'Saves both the latest adapter and the best adapter selected by epoch average training loss.', 'My evaluation: average BERTScore F1 of 0.809 on 7,321 iCliniq examples.'],
     note: 'BERTScore measures semantic similarity. This project result is not a measurement of clinical accuracy.',
+    reference: { title: 'ChatDoctor (Li et al., 2023)', url: 'https://arxiv.org/abs/2303.14070', description: 'My implementation adapts Llama 3.1 8B using PEFT/LoRA for medical question-answering.' },
     repo: 'Llama_fine_tuning'
   },
   blog: {
@@ -114,6 +115,22 @@ document.querySelectorAll('[data-detail]').forEach(button => {
       return item;
     }));
     document.querySelector('#dialog-note').textContent = project.note;
+    const reference = document.querySelector('#dialog-reference');
+    reference.replaceChildren();
+    reference.hidden = !project.reference;
+    if (project.reference) {
+      const label = document.createElement('strong');
+      label.textContent = 'Research reference: ';
+      const link = document.createElement('a');
+      link.textContent = project.reference.title;
+      link.href = project.reference.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const description = document.createElement('span');
+      description.textContent = project.reference.description;
+      reference.append(label, 'Inspired by ', link, '.', description);
+    }
+
     document.querySelector('#dialog-link').href = `https://github.com/tiwamit4/${project.repo}`;
     dialog.showModal();
     document.body.style.overflow = 'hidden';
