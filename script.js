@@ -33,9 +33,14 @@ const projectDetails = {
   },
   interview: {
     title: 'Interview Coach', category: 'Applied AI / interview preparation',
-    description: 'A FastAPI and Streamlit application that turns a résumé and job description into personalized interview preparation.',
-    features: ['Extracts résumé PDF text and scrapes job descriptions from URLs.', 'Generates tailored questions, fit analysis, skill-gap feedback, and interview preparation.', 'Transcribes spoken answers with Groq Whisper and evaluates responses with feedback.', 'Persists practice sessions, progress, and generated output history in SQLite; supports downloadable outputs.'],
-    note: 'The project includes Docker setup and API documentation. AI-generated feedback requires a configured Groq API key.',
+    description: 'A React and FastAPI interview workspace that turns a resume and job description into tailored preparation, voice practice, and adaptive daily exercises.',
+    features: [
+      'Extracts resume PDFs and job descriptions to generate questions, fit analysis, skill-gap feedback, and preparation plans.',
+      'Supports voice practice with reviewable transcription, answer evaluation, and follow-up questions based on previous answers.',
+      'Persists resumable interview sessions and tracks score trends, recurring feedback, and topics needing more practice.',
+      'Offers a daily practice queue with weak-topic questions, retries, and adaptive difficulty, plus history export and data controls.'
+    ],
+    note: 'The React/Bun frontend works with the FastAPI backend; the original Streamlit UI remains available. The screenshot is an empty-workspace preview using sample configuration, not an AI-generated interview result.',
     repo: 'interview-coach'
   },
   rag: {

@@ -42,3 +42,9 @@ Project links open the source repositories. The project illustrations are concep
 The included résumé is publicly downloadable when the site is published and contains the contact details in the source PDF.
 
 Temporary browser-check dependencies and screenshots, if present, are excluded by `.gitignore`; do not upload `.portfolio-tools` or `.preview` to GitHub. The résumé and source code are the only assets the site needs, and the UI uses system fonts without external font requests.
+
+## Project preview refresh - 30 December 2026
+
+The Blog Writer, Interview Coach, and StreamMind cards include screenshots of local application interfaces. They show empty workspaces with isolated sample API configuration and no generated AI outputs or personal data. Blog Writer and Interview Coach were captured from their local development frontends; StreamMind was captured from its existing local frontend build. The preview badge is added only for the screenshot; the application repositories are not changed.
+
+The screenshots live in `assets/previews/` and open at full size from the cards. They are interface previews, not demonstrations of backend availability or AI output quality. Interview Coach descriptions now reflect its React frontend, daily practice, follow-up questions, progress tracking, and data controls. Employment benchmarks retain their supplied figures and now expose their measurement scope and missing test conditions.

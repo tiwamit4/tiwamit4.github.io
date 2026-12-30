@@ -107,3 +107,20 @@
 .brand-avatar{display:block;position:relative;width:43px;height:43px;flex-shrink:0;overflow:hidden;border:2px solid #24553d;border-radius:50%;background:#e5eddc}
 .brand-avatar img{display:block;position:absolute;width:182.7%;height:182.7%;max-width:none;left:-41.25%;top:-5.16%;object-fit:cover}
 @media(max-width:540px){.brand-avatar{width:37px;height:37px}}
+
+/* Application previews link to the full captured interface. */
+.project-preview{margin:0;background:#eef2e8;border-bottom:1px solid var(--line)}
+.project-preview>a{display:block;overflow:hidden}
+.project-preview img{display:block;width:100%;height:223px;object-fit:cover;object-position:top;transition:transform .2s}
+.project-preview>a:hover img{transform:scale(1.02)}
+.project-preview figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:10px 15px;font-size:9px;line-height:1.6;color:#526841;border-top:1px solid #dce4d1}
+.project-preview figcaption>a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.benchmark-scope{margin-top:15px;font-size:11px;color:#526841}
+.benchmark-scope summary{cursor:pointer;font-weight:550;padding-block:5px;text-underline-offset:3px}
+.benchmark-scope summary:hover{text-decoration:underline}
+.benchmark-scope summary:focus-visible{outline:3px solid #6b9540;outline-offset:4px;border-radius:3px}
+.benchmark-scope p{font-size:11px;color:#58684e;line-height:1.9;margin-top:6px}
+@media(max-width:780px){.project-preview img{height:190px}}
+@media(max-width:540px){.project-preview img{height:auto}.project-preview figcaption{font-size:9px;padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.project-preview>a:hover img{transform:none}}
+@media print{.project-preview{display:none}.benchmark-scope p{display:block}}
