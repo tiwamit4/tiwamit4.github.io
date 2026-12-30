@@ -124,3 +124,10 @@
 @media(max-width:540px){.project-preview img{height:auto}.project-preview figcaption{font-size:9px;padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){.project-preview>a:hover img{transform:none}}
 @media print{.project-preview{display:none}.benchmark-scope p{display:block}}
+
+/* Specific hero positioning with a readable multiline headline. */
+.hero h1{font-size:clamp(40px,4.1vw,56px);line-height:1.15;letter-spacing:-1.7px}
+.hero h1 em{font-size:1em}
+@media(max-width:780px){.hero h1{font-size:52px;max-width:620px}}
+@media(max-width:540px){.hero h1{font-size:36px;letter-spacing:-1.2px;line-height:1.18}}
+@media print{.hero h1{font-size:34px}}
